@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8e9">
+  <title>Sweet Escape | Cakes & Sweet Moments</title>
+  <meta name="description" content="Discover beautiful, delicious cakes for every celebration in Kishoreganj. Call Sweet Escape to order.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff8e9;
+      --paper: #fffdf7;
+      --ink: #27382c;
+      --muted: #687567;
+      --green: #557b53;
+      --green-dark: #3e6342;
+      --yellow: #f5c96a;
+      --peach: #f5b69b;
+      --line: #e9e5d8;
+      --shadow: 0 16px 45px rgba(56, 76, 53, .10);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .top-note { background: var(--green); color: white; text-align: center; padding: 8px 14px; font-size: .82rem; letter-spacing: .03em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,253,247,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(233,229,216,.8); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 700 1.55rem var(--serif); letter-spacing: -.04em; color: var(--green-dark); white-space: nowrap; }
+    .brand span { color: #d28b5e; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #536253; font-size: .91rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 21px; background: var(--green); color: white; font-weight: 700; cursor: pointer; transition: .2s ease; box-shadow: 0 8px 20px rgba(85,123,83,.18); }
+    .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn.light { background: white; color: var(--green-dark); box-shadow: none; }
+    .hero { position: relative; overflow: hidden; background: var(--cream); padding: 76px 0 82px; }
+    .hero:before, .hero:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 330px; height: 330px; right: -120px; top: -150px; background: rgba(245,201,106,.22); }
+    .hero:after { width: 220px; height: 220px; left: -120px; bottom: -130px; background: rgba(245,182,155,.20); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 620px; margin: 16px 0 18px; font: 800 clamp(2.8rem, 6vw, 5rem)/1.04 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: #d28b5e; font-style: normal; }
+    .hero-copy { max-width: 490px; color: var(--muted); font-size: 1.05rem; margin-bottom: 27px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-image { position: relative; }
+    .hero-image img { width: 100%; height: 440px; object-fit: cover; border-radius: 48% 48% 22px 22px; box-shadow: var(--shadow); display: block; }
+    .sun-tag { position: absolute; left: -25px; bottom: 26px; background: white; border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow); color: var(--green-dark); font-weight: 700; transform: rotate(-4deg); }
+    .sun-tag small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
+    .leaf { position: absolute; right: -12px; top: 12px; font-size: 3rem; transform: rotate(18deg); }
+    section { padding: 82px 0; }
+    .section-head { text-align: center; max-width: 610px; margin: 0 auto 38px; }
+    .section-head h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.15 var(--serif); letter-spacing: -.035em; margin: 10px 0 12px; }
+    .section-head p { color: var(--muted); margin-bottom: 0; }
+    .cakes { background: #fffdf7; }
+    .cake-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cake-card { background: white; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: .22s ease; }
+    .cake-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .cake-card img { display: block; width: 100%; height: 205px; object-fit: cover; background: #f2eadb; }
+    .cake-info { padding: 18px; }
+    .cake-info h3 { font: 700 1.22rem var(--serif); margin: 0 0 5px; }
+    .cake-info p { color: var(--muted); font-size: .84rem; min-height: 42px; margin-bottom: 13px; }
+    .cake-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: 1.05rem; font-weight: 700; color: var(--green-dark); }
+    .mini-call { color: var(--green); font-size: .8rem; font-weight: 700; }
+    .notice { margin: 22px auto 0; max-width: 760px; text-align: center; color: #7a6a4e; background: #fff4d9; border-radius: 13px; padding: 12px 16px; font-size: .83rem; }
+    .story { background: #f2f6eb; }
+    .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 56px; }
+    .story-photo { position: relative; }
+    .story-photo img { width: 100%; height: 360px; object-fit: cover; border-radius: 22px 22px 90px 22px; display: block; }
+    .story-text h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.13 var(--serif); letter-spacing: -.04em; margin: 12px 0 16px; }
+    .story-text p { color: var(--muted); }
+    .little-points { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .little-points span { background: white; color: var(--green-dark); border: 1px solid #e1e9d9; border-radius: 99px; padding: 8px 13px; font-size: .82rem; font-weight: 600; }
+    .order { background: var(--cream); }
+    .order-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .order-copy h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.12 var(--serif); letter-spacing: -.04em; margin: 12px 0 16px; }
+    .order-copy p { color: var(--muted); }
+    .call-panel { margin-top: 25px; background: var(--green); color: white; padding: 22px; border-radius: 18px; }
+    .call-panel small { opacity: .8; display: block; margin-bottom: 5px; }
+    .call-panel a { font-size: 1.3rem; font-weight: 700; }
+    .form-card { background: white; padding: 27px; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+    .form-card h3 { font: 700 1.45rem var(--serif); margin-bottom: 5px; }
+    .form-card .sub { color: var(--muted); font-size: .84rem; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    label { display: block; font-size: .82rem; color: #526052; font-weight: 700; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; border: 1px solid #dedfd5; background: #fffefa; border-radius: 10px; padding: 12px 13px; outline: none; color: var(--ink); }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(85,123,83,.12); }
+    .field.full { grid-column: 1 / -1; }
+    textarea { min-height: 90px; resize: vertical; }
+    .form-card button { width: 100%; margin-top: 17px; }
+    .form-message { display: none; margin-top: 13px; background: #edf5e9; color: var(--green-dark); border-radius: 10px; padding: 12px; font-size: .86rem; }
+    footer { background: #263b2d; color: white; padding: 34px 0; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer .brand { color: white; }
+    footer p { color: rgba(255,255,255,.68); font-size: .82rem; margin: 5px 0 0; }
+    .footer-call { color: #f5d58e; font-weight: 700; }
+    .floating-call { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid { gap: 30px; }
+      .hero-image img { height: 360px; }
+      .cake-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid, .order-grid { gap: 32px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 30px, 520px); }
+      .top-note { font-size: .72rem; }
+      .nav { min-height: 65px; }
+      .nav-links { gap: 13px; font-size: .78rem; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav .btn { display: none; }
+      .brand { font-size: 1.35rem; }
+      .hero { padding: 54px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { font-size: clamp(2.8rem, 14vw, 4.1rem); }
+      .hero-copy { font-size: .96rem; }
+      .hero-image { max-width: 440px; margin: auto; width: 92%; }
+      .hero-image img { height: 320px; }
+      .sun-tag { left: -12px; bottom: 15px; }
+      section { padding: 62px 0; }
+      .cake-grid { gap: 12px; }
+      .cake-card img { height: 145px; }
+      .cake-info { padding: 13px; }
+      .cake-info h3 { font-size: 1.05rem; }
+      .cake-info p { font-size: .78rem; min-height: 58px; }
+      .cake-bottom { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .story-grid, .order-grid { grid-template-columns: 1fr; }
+      .story-photo img { height: 270px; }
+      .form-card { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 12px; }
+      .field.full { grid-column: auto; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .floating-call { display: inline-flex; position: fixed; z-index: 30; right: 16px; bottom: 16px; box-shadow: 0 8px 25px rgba(0,0,0,.22); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">A little sunshine, a little sweetness — proudly serving Kishoreganj ☀️</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">Sweet <span>Escape.</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#cakes">Our Cakes</a><a href="#about">Our Story</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="tel:+8807504654912">Call to Order ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">🌴 A taste of the good days</div>
+          <h1>A Little Slice of <em>Happiness.</em></h1>
+          <p class="hero-copy">Make every moment feel like a holiday. Discover lovely, freshly made cakes for birthdays, celebrations and all the sweet little reasons in between.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#cakes">Explore Our Cakes <span>→</span></a>
+            <a class="btn light" href="tel:+8807504654912">☎ Call Sweet Escape</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <span class="leaf" aria-hidden="true">🌿</span>
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=85" alt="Beautiful celebration cake">
+          <div class="sun-tag">Made for happy moments<small>Sweetness in every slice ✨</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cakes" id="cakes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">🍰 The sweet collection</div>
+          <h2>Pick Your Happy</h2>
+          <p>From fruity favourites to rich chocolate treats, find a cake that makes your day a little sweeter.</p>
+        </div>
+        <div class="cake-grid">
+          <article class="cake-card">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Strawberry cream cake" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80'">
+            <div class="cake-info"><h3>Strawberry Dream</h3><p>Soft vanilla layers with strawberry cream and a fruity finish.</p><div class="cake-bottom"><span class="price">৳850</span><a class="mini-call" href="tel:+8807504654912">Order by call ↗</a></div></div>
+          </article>
+          <article class="cake-card">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Chocolate cake">
+            <div class="cake-info"><h3>Choco Paradise</h3><p>Chocolate sponge with a smooth, rich chocolate finish.</p><div class="cake-bottom"><span class="price">৳950</span><a class="mini-call" href="tel:+8807504654912">Order by call ↗</a></div></div>
+          </article>
+          <article class="cake-card">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=700&q=80" alt="Vanilla celebration cake">
+            <div class="cake-info"><h3>Vanilla Sunshine</h3><p>A light, classic vanilla cake for every kind of celebration.</p><div class="cake-bottom"><span class="price">৳750</span><a class="mini-call" href="tel:+8807504654912">Order by call ↗</a></div></div>
+          </article>
+          <article class="cake-card">
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80" alt="Fruit celebration cake">
+            <div class="cake-info"><h3>Mango Holiday</h3><p>A sunny seasonal-style cake with a soft and creamy finish.</p><div class="cake-bottom"><span class="price">৳900</span><a class="mini-call" href="tel:+8807504654912">Order by call ↗</a></div></div>
+          </article>
+        </div>
+        <div class="notice">These are sample cakes and sample prices for the website preview. Please confirm the actual flavours, sizes and prices with the shop before ordering.</div>
+      </div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="wrap story-grid">
+        <div class="story-photo">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85" alt="Sweet dessert prepared for sharing">
+        </div>
+        <div class="story-text">
+          <div class="eyebrow">☀️ A little joy, baked in</div>
+          <h2>Celebrate the little things.</h2>
+          <p>At Sweet Escape, we believe every celebration deserves something special. Whether it is a birthday, a family get-together or a just-because treat, make the moment memorable with a cake made to share.</p>
+          <div class="little-points"><span>🌼 Made for celebrations</span><span>🍓 Sweet, joyful flavours</span><span>📍 Kishoreganj</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="contact">
+      <div class="wrap order-grid">
+        <div class="order-copy">
+          <div class="eyebrow">💌 Let's make it sweet</div>
+          <h2>Your next celebration starts here.</h2>
+          <p>Found a favourite? Fill in the enquiry form to organise your thoughts, then call us to confirm your cake, price and order.</p>
+          <div class="call-panel"><small>Prefer to speak with us directly?</small><a href="tel:+8807504654912">+880 7504-654912</a><div style="font-size:.8rem;opacity:.8;margin-top:5px">Tap the number to call</div></div>
+        </div>
+        <div class="form-card">
+          <h3>Quick cake enquiry</h3>
+          <p class="sub">This form does not save or send your information anywhere.</p>
+          <form id="enquiryForm">
+            <div class="form-grid">
+              <div class="field"><label for="customer">Your name</label><input id="customer" name="customer" type="text" placeholder="Your name" required></div>
+              <div class="field"><label for="cake">Choose a cake</label><select id="cake" name="cake" required><option value="">Select a cake</option><option>Strawberry Dream</option><option>Choco Paradise</option><option>Vanilla Sunshine</option><option>Mango Holiday</option><option>Custom cake</option></select></div>
+              <div class="field"><label for="date">Needed by</label><input id="date" name="date" type="date"></div>
+              <div class="field"><label for="size">Preferred size</label><select id="size" name="size"><option>Not sure yet</option><option>1 pound</option><option>2 pounds</option><option>3 pounds</option><option>Other / discuss by phone</option></select></div>
+              <div class="field full"><label for="note">Any special request? (optional)</label><textarea id="note" name="note" placeholder="Tell us about the occasion or design you have in mind..."></textarea></div>
+            </div>
+            <button class="btn" type="submit">Prepare my enquiry &amp; call ☎</button>
+            <div class="form-message" id="formMessage" role="status">Thanks! Your details have not been stored. Please call Sweet Escape to confirm your enquiry using the number above.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><a class="brand" href="#home">Sweet <span>Escape.</span></a><p>A little slice of happiness in Kishoreganj.</p></div>
+      <a class="footer-call" href="tel:+8807504654912">☎ +880 7504-654912</a>
+      <p>© <span id="year"></span> Sweet Escape. Made with sweetness.</p>
+    </div>
+  </footer>
+  <a class="btn floating-call" href="tel:+8807504654912" aria-label="Call Sweet Escape">☎ Call to Order</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      document.getElementById('formMessage').style.display = 'block';
+      document.getElementById('formMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
