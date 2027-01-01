@@ -80,6 +80,18 @@
     .story-text p { color: var(--muted); }
     .little-points { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
     .little-points span { background: white; color: var(--green-dark); border: 1px solid #e1e9d9; border-radius: 99px; padding: 8px 13px; font-size: .82rem; font-weight: 600; }
+    .owner { background: #fffdf7; }
+    .owner-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 56px; }
+    .owner-photo { position: relative; max-width: 420px; }
+    .owner-photo img { width: 100%; height: 420px; object-fit: cover; border-radius: 28px 28px 120px 28px; display: block; box-shadow: var(--shadow); }
+    .owner-badge { position: absolute; right: -16px; bottom: 24px; background: white; border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow); color: var(--green-dark); font-weight: 700; }
+    .owner-badge small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; margin-top: 2px; }
+    .owner-text h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.13 var(--serif); letter-spacing: -.04em; margin: 12px 0 16px; }
+    .owner-text p { color: var(--muted); margin-bottom: 14px; }
+    .owner-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .owner-meta div { background: var(--cream); border: 1px solid #efe7cf; border-radius: 14px; padding: 14px 15px; }
+    .owner-meta strong { display: block; color: var(--green-dark); font-size: .92rem; margin-bottom: 3px; }
+    .owner-meta span { color: var(--muted); font-size: .8rem; line-height: 1.5; }
     .order { background: var(--cream); }
     .order-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .order-copy h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.12 var(--serif); letter-spacing: -.04em; margin: 12px 0 16px; }
@@ -108,7 +120,8 @@
       .hero-grid { gap: 30px; }
       .hero-image img { height: 360px; }
       .cake-grid { grid-template-columns: repeat(2, 1fr); }
-      .story-grid, .order-grid { gap: 32px; }
+      .story-grid, .order-grid, .owner-grid { gap: 32px; }
+      .owner-photo img { height: 360px; }
     }
     @media (max-width: 620px) {
       .wrap { width: min(100% - 30px, 520px); }
@@ -132,8 +145,12 @@
       .cake-info h3 { font-size: 1.05rem; }
       .cake-info p { font-size: .78rem; min-height: 58px; }
       .cake-bottom { align-items: flex-start; flex-direction: column; gap: 3px; }
-      .story-grid, .order-grid { grid-template-columns: 1fr; }
+      .story-grid, .order-grid, .owner-grid { grid-template-columns: 1fr; }
       .story-photo img { height: 270px; }
+      .owner-photo { max-width: 100%; }
+      .owner-photo img { height: 320px; }
+      .owner-badge { right: 10px; bottom: -14px; }
+      .owner-meta { grid-template-columns: 1fr; }
       .form-card { padding: 20px; }
       .form-grid { grid-template-columns: 1fr; gap: 12px; }
       .field.full { grid-column: auto; }
@@ -148,7 +165,7 @@
     <div class="wrap nav">
       <a class="brand" href="#home">Sweet <span>Escape.</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#cakes">Our Cakes</a><a href="#about">Our Story</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#cakes">Our Cakes</a><a href="#about">Our Story</a><a href="#owner">Owner</a><a href="#contact">Contact</a>
       </nav>
       <a class="btn" href="tel:+8807504654912">Call to Order ↗</a>
     </div>
@@ -213,6 +230,27 @@
           <h2>Celebrate the little things.</h2>
           <p>At Sweet Escape, we believe every celebration deserves something special. Whether it is a birthday, a family get-together or a just-because treat, make the moment memorable with a cake made to share.</p>
           <div class="little-points"><span>🌼 Made for celebrations</span><span>🍓 Sweet, joyful flavours</span><span>📍 Kishoreganj</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner" id="owner">
+      <div class="wrap owner-grid">
+        <div class="owner-photo">
+          <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=80" alt="Portrait of Nadia Rahman, owner of Sweet Escape">
+          <div class="owner-badge">Nadia Rahman<small>Founder &amp; Head Baker</small></div>
+        </div>
+        <div class="owner-text">
+          <div class="eyebrow">👩‍🍳 Meet the owner</div>
+          <h2>The heart behind Sweet Escape.</h2>
+          <p>Hi, I’m Nadia Rahman — the baker and owner of Sweet Escape. What started as weekend baking for family and friends grew into a small cake shop built on one simple idea: every celebration deserves a little extra sweetness.</p>
+          <p>I love creating cakes that feel personal, cheerful, and made with care. Whether it’s a birthday, a family gathering, or a “just because” surprise, my favourite part is helping make your moment memorable.</p>
+          <div class="owner-meta">
+            <div><strong>Experience</strong><span>6+ years of home-style baking and custom cake orders.</span></div>
+            <div><strong>Specialty</strong><span>Soft cream cakes, chocolate favourites, and celebration designs.</span></div>
+            <div><strong>Favourite cake</strong><span>Classic Choco Paradise with extra chocolate drizzle.</span></div>
+            <div><strong>Based in</strong><span>Kishoreganj, Bangladesh — serving local celebrations with love.</span></div>
+          </div>
         </div>
       </div>
     </section>
